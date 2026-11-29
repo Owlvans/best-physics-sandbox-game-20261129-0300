@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRASH LAB — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="CRASH LAB physics sandbox canvas"></canvas>
+
+<header id="topbar">
+  <div id="brand"><span id="logo">◉</span> CRASH&nbsp;LAB <em>PHYSICS SANDBOX</em></div>
+  <div id="challenge">★ CHALLENGE: Knock all 3 gold stars off their perches! &nbsp;<b id="stars">STARS DOWN 0 / 3</b></div>
+  <div id="counters"><span id="bodies">BODIES 0</span><span id="fps">SIM 60 Hz</span></div>
+</header>
+
+<aside id="toolbar" aria-label="Build and spawn toolbar">
+  <h2>SPAWN</h2>
+  <div class="grid" id="spawnGrid">
+    <button data-spawn="box" class="tool sel">▦<small>Box</small></button>
+    <button data-spawn="ball" class="tool">●<small>Ball</small></button>
+    <button data-spawn="plank" class="tool">▬<small>Plank</small></button>
+    <button data-spawn="poly" class="tool">⬟<small>Polygon</small></button>
+    <button data-spawn="wheel" class="tool">◎<small>Wheel</small></button>
+    <button data-spawn="tnt" class="tool danger">✸<small>TNT</small></button>
+  </div>
+  <h2>MATERIAL</h2>
+  <div class="grid" id="matGrid">
+    <button data-mat="wood" class="tool sel"><i class="sw wood"></i><small>Wood</small></button>
+    <button data-mat="metal" class="tool"><i class="sw metal"></i><small>Metal</small></button>
+    <button data-mat="ice" class="tool"><i class="sw ice"></i><small>Ice</small></button>
+    <button data-mat="rubber" class="tool"><i class="sw rubber"></i><small>Rubber</small></button>
+    <button data-mat="stone" class="tool"><i class="sw stone"></i><small>Stone</small></button>
+    <button data-mat="explosive" class="tool"><i class="sw boom"></i><small>Boom</small></button>
+  </div>
+  <h2>TOOLS</h2>
+  <div class="grid" id="toolGrid">
+    <button data-tool="drag" class="tool">✥<small>Drag</small></button>
+    <button data-tool="weld" class="tool">⚭<small>Weld</small></button>
+    <button data-tool="spring" class="tool">〰<small>Spring</small></button>
+    <button data-tool="thruster" class="tool">▲<small>Thrust</small></button>
+    <button data-tool="bomb" class="tool danger">💥<small>Bomb</small></button>
+    <button data-tool="erase" class="tool">⌫<small>Erase</small></button>
+  </div>
+  <h2>SCENES ▶ BUILD ONE</h2>
+  <div class="list" id="sceneList">
+    <button data-scene="tower">🏰 Tower + Wrecking Ball</button>
+    <button data-scene="pyramid">🔺 Pyramid &amp; Ramp</button>
+    <button data-scene="bridge">🌉 Bridge + Car</button>
+    <button data-scene="domino">🁢 Domino Run</button>
+  </div>
+</aside>
+
+<aside id="worldbar" aria-label="World controls">
+  <h2>WORLD</h2>
+  <button data-world="gravity">⬇ Gravity: DOWN</button>
+  <button data-world="flip">⇅ Flip Gravity!</button>
+  <button data-world="slow">🐢 Slow Motion</button>
+  <button data-world="pause">⏸ Pause</button>
+  <button data-world="sand">✦ Pour Sand</button>
+  <button data-world="rain">☂ Ball Rain</button>
+  <button data-world="boom">✸ BIG BOOM</button>
+  <button data-world="clear" class="danger">✕ Clear All</button>
+  <p id="hint">Click the sky to spawn.<br>Drag bodies to throw them.<br>Weld two bodies together,<br>spring them, boost them —<br>then BREAK what you built!</p>
+</aside>
+
+<div id="titleCard">
+  <h1>CRASH LAB</h1>
+  <p class="tag">BUILD IT · STACK IT · <b>WRECK IT!</b></p>
+  <p class="sub">A real rigid-body physics sandbox — gravity, friction,<br>springs, welds, thrusters, sand &amp; explosions.</p>
+  <p class="cta">▶ CLICK A SCENE, THEN START SMASHING ◀</p>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
